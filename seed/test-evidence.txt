@@ -1,0 +1,35 @@
+ACCESS REVIEW REPORT — Q4 2025
+================================
+
+Report ID: AR-2025-Q4-001
+Classification: Internal
+Author: Security Operations Team
+Date: 2025-12-15
+
+EXECUTIVE SUMMARY
+This document provides the quarterly review of logical access controls for
+the Finacle Banking Platform production environment. All user accounts were
+reviewed against the principle of least privilege and approved by the 
+designated system owners.
+
+SCOPE
+- Production Database Servers (PDB-01 through PDB-08)
+- Application Tier (APP-01 through APP-12)
+- API Gateway (GW-01, GW-02)
+- Admin Console (ADM-01)
+
+FINDINGS
+1. Total accounts reviewed: 342
+2. Accounts disabled (stale > 90 days): 17
+3. Privilege escalation requests approved: 4
+4. Privilege escalation requests denied: 2
+5. Service accounts audited: 28
+
+APPROVALS
+- CISO: Approved 2025-12-14
+- VP Engineering: Approved 2025-12-13
+- Head of Compliance: Approved 2025-12-15
+
+CONCLUSION
+All access controls meet the CC6.1 Logical Access Security requirements.
+No critical findings. Next review scheduled for Q1 2026.

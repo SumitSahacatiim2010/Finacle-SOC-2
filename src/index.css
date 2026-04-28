@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-surface-300;
+  }
+
+  html {
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface text-gray-100 font-sans;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-400 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-surface-300;
+  }
+}
+
+@layer components {
+  /* Glass card */
+  .glass-card {
+    @apply bg-surface-100/60 backdrop-blur-xl border border-surface-300/50 rounded-2xl shadow-lg;
+  }
+
+  /* Glass sidebar */
+  .glass-sidebar {
+    @apply bg-surface-50/80 backdrop-blur-2xl border-r border-surface-300/40;
+  }
+
+  /* Metric card with subtle gradient border */
+  .metric-card {
+    @apply relative overflow-hidden bg-surface-100/70 backdrop-blur-lg rounded-2xl border border-surface-300/40 p-6;
+    @apply transition-all duration-300 hover:border-brand-500/30 hover:shadow-lg hover:shadow-brand-500/5;
+  }
+  .metric-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.06), transparent 40%);
+  }
+  .metric-card:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold tracking-wide;
+  }
+  .badge-green {
+    @apply bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/20;
+  }
+  .badge-amber {
+    @apply bg-amber-500/15 text-amber-400 ring-1 ring-amber-500/20;
+  }
+  .badge-red {
+    @apply bg-rose-500/15 text-rose-400 ring-1 ring-rose-500/20;
+  }
+  .badge-blue {
+    @apply bg-brand-500/15 text-brand-400 ring-1 ring-brand-500/20;
+  }
+  .badge-neutral {
+    @apply bg-surface-300/30 text-gray-400 ring-1 ring-surface-400/30;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply bg-brand-600 text-white font-medium px-5 py-2.5 rounded-xl;
+    @apply hover:bg-brand-500 active:bg-brand-700;
+    @apply transition-all duration-200 shadow-lg shadow-brand-600/20;
+    @apply disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none;
+  }
+  .btn-ghost {
+    @apply text-gray-400 font-medium px-4 py-2.5 rounded-xl;
+    @apply hover:bg-surface-200/50 hover:text-gray-200;
+    @apply transition-all duration-200;
+  }
+  .btn-danger {
+    @apply bg-rose-500/10 text-rose-400 font-medium px-5 py-2.5 rounded-xl;
+    @apply hover:bg-rose-500/20 ring-1 ring-rose-500/20;
+    @apply transition-all duration-200;
+    @apply disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-success {
+    @apply bg-emerald-500/10 text-emerald-400 font-medium px-5 py-2.5 rounded-xl;
+    @apply hover:bg-emerald-500/20 ring-1 ring-emerald-500/20;
+    @apply transition-all duration-200;
+    @apply disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* Form inputs */
+  .input {
+    @apply w-full bg-surface-200/60 border border-surface-300/60 rounded-xl px-4 py-2.5 text-sm text-gray-200;
+    @apply placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500/40;
+    @apply transition-all duration-200;
+  }
+  .input-label {
+    @apply block text-sm font-medium text-gray-400 mb-2;
+  }
+
+  /* Table styling */
+  .data-table {
+    @apply w-full text-sm text-left;
+  }
+  .data-table thead {
+    @apply bg-surface-200/40 text-gray-500 text-xs uppercase tracking-wider;
+  }
+  .data-table th {
+    @apply px-6 py-3.5 font-semibold;
+  }
+  .data-table td {
+    @apply px-6 py-4;
+  }
+  .data-table tbody tr {
+    @apply border-b border-surface-300/30 transition-colors duration-150 hover:bg-surface-200/30;
+  }
+
+  /* Shimmer loading skeleton */
+  .skeleton {
+    @apply bg-surface-200/50 rounded-lg animate-shimmer;
+    background-size: 200% 100%;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0.03) 50%,
+      rgba(255,255,255,0) 100%
+    );
+  }
+
+  /* Section header */
+  .section-header {
+    @apply px-6 py-5 border-b border-surface-300/30;
+  }
+  .section-title {
+    @apply text-base font-semibold text-gray-100;
+  }
+  .section-subtitle {
+    @apply text-sm text-gray-500 mt-0.5;
+  }
+
+  /* Radial progress ring (used in Dashboard) */
+  .progress-ring-bg {
+    stroke: rgba(99, 102, 241, 0.12);
+  }
+  .progress-ring-fill {
+    stroke: #6366f1;
+    transition: stroke-dashoffset 1s ease-out;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-400 to-brand-300;
+  }
+}
